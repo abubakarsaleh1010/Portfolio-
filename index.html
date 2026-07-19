@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saleh Abubakar — Software Developer & Systems Graduate</title>
+<meta name="description" content="Saleh Abubakar — Information Management Technology graduate & software developer. I build systems that make everyday processes simpler and more accessible.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0C12;
+  --surface:#15171F;
+  --surface-2:#1B1E29;
+  --border: rgba(231,227,218,0.08);
+  --border-strong: rgba(231,227,218,0.18);
+  --text:#E7E3DA;
+  --text-dim: rgba(231,227,218,0.60);
+  --text-dimmer: rgba(231,227,218,0.36);
+  --accent:#8B7CFF;
+  --accent-rgb:139,124,255;
+  --accent-2:#FFB65C;
+  --accent-2-rgb:255,182,92;
+  --radius:16px;
+  --container:1180px;
+  --ease: cubic-bezier(.16,.8,.24,1);
+}
+[data-theme="light"]{
+  --bg:#F5F2EA;
+  --surface:#FFFFFF;
+  --surface-2:#EFEAE0;
+  --border: rgba(20,17,10,0.10);
+  --border-strong: rgba(20,17,10,0.22);
+  --text:#16141C;
+  --text-dim: rgba(22,20,28,0.66);
+  --text-dimmer: rgba(22,20,28,0.44);
+  --accent:#5B4AA8;
+  --accent-rgb:91,74,168;
+  --accent-2:#B15A1E;
+  --accent-2-rgb:177,90,30;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+}
+html{ background:var(--bg); transition: background .5s var(--ease); }
+body{
+  margin:0; background:transparent; color:var(--text);
+  font-family:'Sora', sans-serif; font-size:16px; line-height:1.65;
+  transition: color .5s var(--ease);
+  overflow-x:hidden;
+}
+::selection{ background:var(--accent); color:#0A0A0F; }
+h1,h2,h3,.display{ font-family:'Space Grotesk', sans-serif; font-weight:600; letter-spacing:-0.01em; color:var(--text); margin:0; }
+.mono{ font-family:'JetBrains Mono', monospace; }
+a{ color:inherit; text-decoration:none; }
+img{max-width:100%; display:block;}
+.wrap{ max-width:var(--container); margin:0 auto; padding:0 28px; }
+.eyebrow{
+  font-family:'JetBrains Mono', monospace; font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--accent); display:flex; align-items:center; gap:10px; margin-bottom:18px;
+}
+.eyebrow::before{ content:''; width:18px; height:1px; background:var(--accent); display:inline-block; }
+section{ position:relative; padding:120px 0; border-top:1px solid var(--border); }
+section:first-of-type{ border-top:none; }
+.section-head{ max-width:640px; margin-bottom:64px; }
+.section-head h2{ font-size:clamp(28px,4vw,42px); }
+.section-head p{ color:var(--text-dim); font-size:17px; margin-top:16px; max-width:52ch; }
+a:focus-visible, button:focus-visible, summary:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+
+/* ---------- NAV ---------- */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  backdrop-filter: blur(16px) saturate(140%);
+  background: color-mix(in srgb, var(--bg) 68%, transparent);
+  border-bottom:1px solid var(--border);
+  transition: background .5s var(--ease), border-color .5s var(--ease);
+}
+.nav{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+.nav-brand{ font-family:'Space Grotesk', sans-serif; font-size:19px; font-weight:600; display:flex; align-items:center; gap:10px;}
+.nav-brand .dot{ width:7px; height:7px; border-radius:50%; background:var(--accent); }
+.nav-links{ display:flex; align-items:center; gap:36px; list-style:none; margin:0; padding:0; }
+.nav-links a{ font-size:13.5px; font-family:'JetBrains Mono',monospace; letter-spacing:0.04em; color:var(--text-dim); position:relative; padding:6px 0; }
+.nav-links a::after{ content:''; position:absolute; left:0; bottom:0; height:1px; width:0; background:var(--accent); transition:width .3s var(--ease); }
+.nav-links a.active, .nav-links a:hover{ color:var(--text); }
+.nav-links a.active::after{ width:100%; }
+.nav-actions{ display:flex; align-items:center; gap:14px; }
+.theme-toggle{
+  width:38px; height:38px; border-radius:50%; border:1px solid var(--border-strong);
+  background:transparent; color:var(--text); cursor:pointer; display:flex; align-items:center; justify-content:center;
+  transition: border-color .3s var(--ease), transform .3s var(--ease);
+}
+.theme-toggle:hover{ border-color:var(--accent); transform:rotate(20deg); }
+.menu-btn{ display:none; background:none; border:none; color:var(--text); cursor:pointer; width:38px; height:38px; }
+.mobile-menu{
+  position:fixed; inset:72px 0 0 0; background:var(--bg); z-index:99;
+  transform:translateY(-8px); opacity:0; pointer-events:none;
+  transition:opacity .35s var(--ease), transform .35s var(--ease);
+  border-top:1px solid var(--border);
+}
+.mobile-menu.open{ opacity:1; transform:translateY(0); pointer-events:auto; }
+.mobile-menu ul{ list-style:none; margin:0; padding:40px 28px; display:flex; flex-direction:column; gap:6px; }
+.mobile-menu a{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:28px; padding:14px 0; border-bottom:1px solid var(--border); color:var(--text); }
+@media (max-width:880px){ .nav-links{ display:none; } .menu-btn{ display:flex; align-items:center; justify-content:center; } }
+
+/* ---------- HERO ---------- */
+.hero{ min-height:100svh; display:flex; flex-direction:column; justify-content:center; position:relative; padding-top:72px; border-top:none; overflow:hidden; }
+#hero-canvas{
+  position:absolute; inset:0; width:100%; height:100%;
+  mask-image: linear-gradient(to left, black 40%, transparent 78%);
+  -webkit-mask-image: linear-gradient(to left, black 40%, transparent 78%);
+}
+.hero-glow{
+  position:absolute; inset:0; pointer-events:none;
+  background: radial-gradient(560px 560px at 78% 42%, rgba(var(--accent-rgb),0.16), transparent 70%);
+}
+[data-theme="light"] .hero-glow{
+  background: radial-gradient(560px 560px at 78% 42%, rgba(var(--accent-rgb),0.08), transparent 70%);
+}
+.hero-inner{ position:relative; z-index:2; }
+.hero .eyebrow{ opacity:0; animation:riseIn .8s var(--ease) .1s forwards; }
+.hero h1{ font-size:clamp(38px, 7vw, 80px); line-height:1.03; max-width:15ch; opacity:0; animation:riseIn .9s var(--ease) .25s forwards; color:var(--text); }
+.hero h1 span{ color:var(--accent); }
+.hero .lede{ margin-top:26px; max-width:46ch; font-size:18px; color:var(--text-dim); opacity:0; animation:riseIn .9s var(--ease) .4s forwards; }
+.hero-cta{ margin-top:40px; display:flex; gap:16px; flex-wrap:wrap; opacity:0; animation:riseIn .9s var(--ease) .55s forwards; }
+.hero-readout{
+  margin-top:56px; display:inline-flex; gap:28px; padding:16px 22px; border:1px solid var(--border);
+  border-radius:10px; background:color-mix(in srgb, var(--surface) 60%, transparent);
+  backdrop-filter: blur(8px);
+  opacity:0; animation:riseIn .9s var(--ease) .7s forwards;
+}
+.hero-readout div{ display:flex; flex-direction:column; gap:4px; }
+.hero-readout .rlabel{ font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dimmer); }
+.hero-readout .rvalue{ font-family:'JetBrains Mono',monospace; font-size:15px; color:var(--accent); }
+@keyframes riseIn{ from{ opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);} }
+.btn{
+  font-family:'JetBrains Mono', monospace; font-size:13.5px; letter-spacing:0.04em;
+  padding:14px 26px; border-radius:8px; cursor:pointer; display:inline-flex; align-items:center; gap:8px;
+  transition: transform .12s ease, box-shadow .12s ease, background .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease);
+  border:1px solid transparent;
+}
+.btn-primary{ background:var(--accent); color:#0A0A0F; box-shadow:0 5px 0 0 color-mix(in srgb, var(--accent) 55%, black), 0 8px 20px -6px rgba(var(--accent-rgb),.45); }
+.btn-primary:hover{ transform:translateY(-2px); box-shadow:0 7px 0 0 color-mix(in srgb, var(--accent) 55%, black), 0 12px 24px -6px rgba(var(--accent-rgb),.5); }
+.btn-primary:active{ transform:translateY(3px); box-shadow:0 2px 0 0 color-mix(in srgb, var(--accent) 55%, black); }
+.btn-ghost{ border-color:var(--border-strong); color:var(--text); box-shadow:0 5px 0 0 var(--border-strong); }
+.btn-ghost:hover{ border-color:var(--accent-2); color:var(--accent-2); transform:translateY(-2px); }
+.btn-ghost:active{ transform:translateY(3px); box-shadow:0 2px 0 0 var(--border-strong); }
+.hero-scroll{ position:absolute; bottom:36px; left:28px; display:flex; align-items:center; gap:12px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--text-dimmer); letter-spacing:0.1em; z-index:2; }
+.hero-scroll .line{ width:1px; height:34px; background:linear-gradient(var(--accent), transparent); animation:scrollPulse 2.4s ease-in-out infinite; }
+@keyframes scrollPulse{ 0%,100%{opacity:.3;} 50%{opacity:1;} }
+
+.reveal{ opacity:0; transform:translateY(24px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+/* ---------- ABOUT ---------- */
+.about-grid{ display:grid; grid-template-columns: 0.9fr 1.1fr; gap:64px; align-items:start; }
+.about-story p{ color:var(--text-dim); font-size:16.5px; margin:0 0 18px; max-width:56ch; }
+.about-story strong{ color:var(--text); font-weight:600; }
+.fact-rail{ display:flex; flex-direction:column; gap:0; border-top:1px solid var(--border); }
+.fact{ display:flex; justify-content:space-between; gap:20px; padding:20px 0; border-bottom:1px solid var(--border); }
+.fact .k{ font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--text-dimmer); letter-spacing:.06em; text-transform:uppercase; }
+.fact .v{ font-size:15px; text-align:right; max-width:56%; color:var(--text-dim); }
+
+/* ---------- PROJECTS ---------- */
+.project{
+  border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin-bottom:22px;
+  background:var(--surface);
+  transition: border-color .3s var(--ease), transform .15s ease, box-shadow .3s ease;
+  transform-style: preserve-3d; will-change: transform;
+  box-shadow: 0 1px 0 var(--border), 0 18px 40px -28px rgba(0,0,0,.7);
+}
+.project:hover{ border-color:var(--border-strong); }
+.project.flagship{ border-color: rgba(var(--accent-rgb),.35); box-shadow:0 0 0 1px rgba(var(--accent-rgb),.2), 0 24px 60px -32px rgba(0,0,0,.6); }
+.project-chrome{ display:flex; align-items:center; justify-content:space-between; padding:14px 20px; border-bottom:1px solid var(--border); background:var(--surface-2); }
+.chrome-dots{ display:flex; gap:6px; }
+.chrome-dots span{ width:9px; height:9px; border-radius:50%; background:var(--border-strong); }
+.status-pill{ font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:100px; border:1px solid rgba(var(--accent-rgb),.35); color:var(--accent); }
+.status-pill.live{ border-color:rgba(var(--accent-2-rgb),.4); color:var(--accent-2); }
+.project-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:24px; padding:28px 32px 0; flex-wrap:wrap; }
+.project-tag{ font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); }
+.project-title{ font-size:clamp(24px,3vw,32px); margin-top:8px; }
+.project-body{ padding:20px 32px 32px; display:grid; grid-template-columns: 1.3fr 1fr; gap:36px; }
+.project-desc{ color:var(--text-dim); font-size:15.5px; }
+.project-preview{
+  border-radius:10px; border:1px solid var(--border); background:var(--surface-2);
+  aspect-ratio:16/10; display:flex; align-items:center; justify-content:center;
+  font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--text-dimmer); letter-spacing:.06em;
+  position:relative; overflow:hidden;
+}
+.project-preview .grid-bg{ position:absolute; inset:0; background-image:linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size:24px 24px; opacity:.6;}
+.tech-row{ display:flex; flex-wrap:wrap; gap:8px; margin:18px 0; }
+.tech-pill{ font-family:'JetBrains Mono',monospace; font-size:11.5px; padding:6px 12px; border-radius:6px; border:1px solid var(--border-strong); color:var(--text-dim); }
+.project-links{ display:flex; gap:14px; margin-top:6px; }
+.project-links a{ font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--accent); display:flex; align-items:center; gap:6px; }
+.project-links a:hover{ text-decoration:underline; }
+details.expand{ margin-top:18px; border-top:1px solid var(--border); padding-top:14px; }
+details.expand summary{ cursor:pointer; font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:.06em; color:var(--text-dim); list-style:none; display:flex; align-items:center; gap:8px;}
+details.expand summary::before{ content:'+'; color:var(--accent); font-size:16px; transition:transform .3s var(--ease); }
+details.expand[open] summary::before{ transform:rotate(45deg); }
+.expand-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:16px; }
+.expand-grid h4{ font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+.expand-grid p{ color:var(--text-dim); font-size:14.5px; margin:0; }
+@media (max-width:820px){ .project-body{ grid-template-columns:1fr; } .expand-grid{ grid-template-columns:1fr; } .about-grid{ grid-template-columns:1fr; } }
+
+/* ---------- SKILLS ---------- */
+.skills-layout{ display:grid; grid-template-columns: 1fr 1fr; gap:56px; align-items:center; }
+#skill-canvas{ width:100%; height:auto; }
+.skill-groups{ display:flex; flex-direction:column; gap:28px; }
+.skill-group h3{ font-size:15px; font-family:'JetBrains Mono',monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin-bottom:12px; }
+.skill-chips{ display:flex; flex-wrap:wrap; gap:10px; }
+.chip{ padding:9px 16px; border-radius:6px; border:1px solid var(--border-strong); font-size:13.5px; color:var(--text-dim); cursor:default; transition: border-color .25s var(--ease), color .25s var(--ease), background .25s var(--ease); }
+.chip:hover{ border-color:var(--accent); color:var(--text); background:rgba(var(--accent-rgb),.08); }
+@media (max-width:880px){ .skills-layout{ grid-template-columns:1fr; } }
+
+/* ---------- TIMELINE ---------- */
+.timeline{ position:relative; padding-left:32px; }
+.timeline::before{ content:''; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--border-strong); }
+.tl-item{ position:relative; padding-bottom:48px; }
+.tl-item:last-child{ padding-bottom:0; }
+.tl-dot{ position:absolute; left:-32px; top:4px; width:11px; height:11px; border-radius:50%; background:var(--bg); border:2px solid var(--accent); }
+.tl-year{ font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--accent); letter-spacing:.06em; margin-bottom:6px; }
+.tl-item h3{ font-size:20px; margin-bottom:8px; }
+.tl-item p{ color:var(--text-dim); font-size:15px; max-width:56ch; margin:0; }
+
+/* ---------- ACHIEVEMENTS ---------- */
+.badge-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:18px; }
+.badge{
+  border:1px solid var(--border); border-radius:var(--radius); padding:26px; background:var(--surface);
+  transition: transform .15s ease, border-color .3s var(--ease), box-shadow .3s ease;
+  will-change: transform; box-shadow: 0 14px 30px -22px rgba(0,0,0,.65);
+}
+.badge:hover{ border-color:rgba(var(--accent-rgb),.4); box-shadow: 0 20px 40px -20px rgba(0,0,0,.7); }
+.badge .badge-icon{ color:var(--accent); margin-bottom:14px; font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:.08em; border-bottom:1px solid var(--border); padding-bottom:10px; }
+.badge h3{ font-size:16.5px; margin-bottom:8px; }
+.badge p{ font-size:13.5px; color:var(--text-dimmer); margin:0; }
+
+/* ---------- CURRENT / PERSONALITY ---------- */
+.two-col{ display:grid; grid-template-columns:1fr 1fr; gap:56px; }
+.current-card{ border:1px dashed var(--border-strong); border-radius:var(--radius); padding:28px; }
+.current-card .pulse{ width:7px; height:7px; border-radius:50%; background:var(--accent-2); display:inline-block; margin-right:8px; animation:pulseDot 2s ease-in-out infinite; }
+@keyframes pulseDot{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
+.current-card h3{ font-size:17px; margin-bottom:6px; }
+.current-card p{ color:var(--text-dim); font-size:14.5px; margin:0 0 18px; }
+.personality-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+.personality-list li{ padding:16px 0; border-bottom:1px solid var(--border); display:flex; gap:18px; }
+.personality-list .k{ font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); min-width:140px; }
+.personality-list .v{ color:var(--text-dim); font-size:14.5px; }
+@media (max-width:880px){ .two-col{ grid-template-columns:1fr; } }
+
+/* ---------- CONTACT ---------- */
+.contact-hero{ text-align:left; max-width:720px; }
+.contact-hero h2{ font-size:clamp(32px,5vw,54px); }
+.contact-links{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin-top:48px; }
+.contact-link{ background:var(--surface); padding:26px; display:flex; flex-direction:column; gap:10px; transition:background .3s var(--ease); }
+.contact-link:hover{ background:var(--surface-2); }
+.contact-link .cl-label{ font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dimmer); }
+.contact-link .cl-value{ font-size:16px; color:var(--text); }
+.contact-link:hover .cl-value{ color:var(--accent); }
+
+footer{ border-top:1px solid var(--border); padding:48px 0; }
+.footer-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+footer .closing{ font-family:'Space Grotesk', sans-serif; font-weight:500; font-style:italic; font-size:17px; color:var(--text-dim); }
+footer .mono{ font-size:12.5px; color:var(--text-dimmer); }
+
+.ambient-bg{ position:fixed; inset:0; z-index:-2; overflow:hidden; pointer-events:none; }
+.ambient-bg span{ position:absolute; border-radius:50%; filter:blur(90px); will-change:transform; }
+.ambient-bg span.a1{ width:520px; height:520px; background:var(--accent); opacity:0.14; top:-12%; left:-8%; animation:driftA 34s ease-in-out infinite; }
+.ambient-bg span.a2{ width:600px; height:600px; background:var(--accent-2); opacity:0.10; bottom:-16%; right:-10%; animation:driftB 40s ease-in-out infinite; }
+.ambient-bg span.a3{ width:420px; height:420px; background:var(--accent); opacity:0.08; top:42%; left:58%; animation:driftC 46s ease-in-out infinite; }
+[data-theme="light"] .ambient-bg span{ opacity:0.06; }
+@keyframes driftA{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(60px,80px); } }
+@keyframes driftB{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(-70px,-50px); } }
+@keyframes driftC{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(-40px,60px); } }
+.grain{
+  position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:0.05; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+[data-theme="light"] .grain{ opacity:0.03; mix-blend-mode:multiply; }
+@media (prefers-reduced-motion: reduce){ .ambient-bg span{ animation:none; } }
+
+.cursor-glow{
+  position:fixed; width:280px; height:280px; border-radius:50%; pointer-events:none; z-index:1;
+  background:radial-gradient(circle, rgba(var(--accent-rgb),0.10), transparent 72%);
+  transform:translate(-50%,-50%); opacity:0; transition:opacity .5s ease; filter:blur(18px);
+}
+</style>
+</head>
+<body>
+
+<div class="ambient-bg"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+<div class="grain"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<header>
+  <nav class="nav wrap">
+    <a href="#top" class="nav-brand"><span class="dot"></span> Saleh Abubakar</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#timeline">Journey</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme">
+        <svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.4 5.4 0 0 1-7.54-7.54c-.44-.06-.9-.1-1.36-.1z"/></svg>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#timeline">Journey</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div>
+
+<main id="top">
+
+  <section class="hero" id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-glow"></div>
+    <div class="wrap hero-inner">
+      <div class="eyebrow">Information Management Technology graduate · Software developer</div>
+      <h1>I build <span>systems</span> that make everyday processes simpler and more accessible.</h1>
+      <p class="lede">Information Management Technology graduate from Modibbo Adama University, turning structured thinking into practical software — from patient record systems to real ICT operations — built for the people who actually rely on them.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">See the work →</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+      <div class="hero-readout">
+        <div><span class="rlabel">Projects built</span><span class="rvalue">04</span></div>
+        <div><span class="rlabel">Graduate</span><span class="rvalue">2025</span></div>
+        <div><span class="rlabel">Based in</span><span class="rvalue">Abuja, NG</span></div>
+      </div>
+    </div>
+    <div class="hero-scroll"><span class="line"></span> SCROLL</div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">About</div>
+        <h2>Technology as a practical tool.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-story reveal">
+          <p>I'm an Information Management Technology graduate from Modibbo Adama University, Yola, driven by a simple goal: use technology to make everyday services more accessible, processes more efficient, and systems more comfortable for the people who depend on them.</p>
+          <p>That started early — I was still in primary school when I sat through my first code camps at NITDA and FlexiSAF, learning the fundamentals of programming and robotics. It carried through my degree, and into a year at <strong>Elikita as an ICT Intern and Technical Assistant</strong>, where I supported real digital operations instead of only classroom exercises.</p>
+          <p>My flagship project, <strong>MauMed</strong>, follows a patient through a clinic's actual workflow — reception, records, scheduling — instead of forcing them through a filing system. I bring structured thinking, accountability, and a collaborative mindset to every project I take on.</p>
+        </div>
+        <div class="fact-rail reveal">
+          <div class="fact"><span class="k">Based</span><span class="v">Abuja, Nigeria</span></div>
+          <div class="fact"><span class="k">Education</span><span class="v">B.Tech, Information Management Technology — 2025</span></div>
+          <div class="fact"><span class="k">Focus</span><span class="v">Software development & information systems</span></div>
+          <div class="fact"><span class="k">Currently</span><span class="v">Open to software development & systems roles</span></div>
+          <div class="fact"><span class="k">Working style</span><span class="v">Structured, accountable, collaborative</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Selected work</div>
+        <h2>Four projects, four different problems worth solving.</h2>
+        <p>Academic, professional, and self-directed work — each one started as a real process worth improving.</p>
+      </div>
+
+      <article class="project flagship reveal">
+        <div class="project-chrome"><div class="chrome-dots"><span></span><span></span><span></span></div><span class="status-pill">Flagship</span></div>
+        <div class="project-top">
+          <div><div class="project-tag">Academic Project — Healthcare Systems</div><h3 class="project-title">MauMed</h3></div>
+        </div>
+        <div class="project-body">
+          <div>
+            <p class="project-desc">A mobile-based health management prototype that follows a patient through a clinic's actual workflow — reception, records, scheduling — instead of a paper filing system. Built as my final academic project at Modibbo Adama University.</p>
+            <div class="tech-row"><span class="tech-pill">Python</span><span class="tech-pill">React</span><span class="tech-pill">shadcn/ui</span><span class="tech-pill">System Analysis</span></div>
+            <details class="expand">
+              <summary>Challenge, solution, and what shipped</summary>
+              <div class="expand-grid">
+                <div><h4>Challenge</h4><p>Clinics relying on paper records and manual scheduling lose track of patients and duplicate work between departments.</p></div>
+                <div><h4>Solution</h4><p>A mobile-based prototype integrating appointment scheduling and digital record management, designed around how patients actually move through a clinic.</p></div>
+                <div><h4>Key achievement</h4><p>Applied formal system analysis principles to keep the design usable and efficient, fully documented to academic standards.</p></div>
+                <div><h4>Stack detail</h4><p>Python service layer with a React front end styled using shadcn/ui components.</p></div>
+              </div>
+            </details>
+          </div>
+          <div class="project-preview"><div class="grid-bg"></div><span>MauMed — scheduling &amp; patient records</span></div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-chrome"><div class="chrome-dots"><span></span><span></span><span></span></div><span class="status-pill live">Aug 2024 – May 2025</span></div>
+        <div class="project-top">
+          <div><div class="project-tag">Professional Experience — ICT Operations</div><h3 class="project-title">Elikita</h3></div>
+        </div>
+        <div class="project-body">
+          <div>
+            <p class="project-desc">A year-long role as ICT Intern and Technical Assistant, supporting real digital operations rather than classroom exercises — my first real exposure to system coordination under production conditions.</p>
+            <div class="tech-row"><span class="tech-pill">ICT Systems Management</span><span class="tech-pill">Data Workflows</span><span class="tech-pill">Technical Documentation</span></div>
+            <details class="expand">
+              <summary>What the role involved</summary>
+              <div class="expand-grid">
+                <div><h4>Responsibilities</h4><p>Supported digital operations and ICT system management, and assisted in organizing data workflows and system documentation.</p></div>
+                <div><h4>Contribution</h4><p>Contributed to internal technical processes and collaborative ICT initiatives alongside the wider team.</p></div>
+                <div><h4>Key takeaway</h4><p>Gained hands-on experience in real-world system coordination and execution — a different discipline from academic project work.</p></div>
+              </div>
+            </details>
+          </div>
+          <div class="project-preview"><div class="grid-bg"></div><span>Elikita — ICT operations &amp; documentation</span></div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-chrome"><div class="chrome-dots"><span></span><span></span><span></span></div><span class="status-pill live">Self-directed</span></div>
+        <div class="project-top">
+          <div><div class="project-tag">Operations Platform</div><h3 class="project-title">WasteOps</h3></div>
+        </div>
+        <div class="project-body">
+          <div>
+            <p class="project-desc">A digitized backbone for a ~300-person waste management company: staff management, fleet tracking, attendance, client management, complaints, and finance, replacing a tangle of spreadsheets and phone calls.</p>
+            <div class="tech-row"><span class="tech-pill">JavaScript</span><span class="tech-pill">Centralized mock data store</span><span class="tech-pill">Supabase-ready architecture</span><span class="tech-pill">Netlify</span></div>
+            <details class="expand">
+              <summary>Challenge, solution, and what shipped</summary>
+              <div class="expand-grid">
+                <div><h4>Challenge</h4><p>Static mockups looked convincing but couldn't demonstrate how attendance, fleet, and complaints modules would actually behave together.</p></div>
+                <div><h4>Solution</h4><p>Built a centralized JavaScript data store powering reactive, role-based modules — designed from day one to migrate cleanly to Supabase.</p></div>
+                <div><h4>Key achievement</h4><p>Delivered a genuinely interactive prototype covering five operational areas instead of a static deck.</p></div>
+                <div><h4>My role</h4><p>Junior PM pushing for real interactivity over polish-only mockups, working closely with the engineering direction.</p></div>
+              </div>
+            </details>
+          </div>
+          <div class="project-preview"><div class="grid-bg"></div><span>WasteOps — fleet · attendance · finance</span></div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-chrome"><div class="chrome-dots"><span></span><span></span><span></span></div><span class="status-pill live">Live</span></div>
+        <div class="project-top">
+          <div><div class="project-tag">Client Web Development</div><h3 class="project-title">Naib-Marid Travels &amp; Nazim Farms</h3></div>
+        </div>
+        <div class="project-body">
+          <div>
+            <p class="project-desc">End-to-end sites for two Abuja-based businesses: Naib-Marid Travels &amp; Tours (Hajj, Umrah, and international travel) and Nazim Farms &amp; Agro Allied (agricultural commodity export). Coordinated client requirements, built the sites, and deployed both live.</p>
+            <div class="tech-row"><span class="tech-pill">HTML/CSS/JS</span><span class="tech-pill">GitHub → Netlify</span><span class="tech-pill">Base64 media embedding</span></div>
+            <details class="expand">
+              <summary>Challenge, solution, and what shipped</summary>
+              <div class="expand-grid">
+                <div><h4>Challenge</h4><p>Naib-Marid needed a trustworthy presence for pilgrims booking online despite Cloudflare email obfuscation breaking contact details; Nazim Farms had broken stock imagery and a fragile, patched-together build.</p></div>
+                <div><h4>Solution</h4><p>Embedded executive photos directly as base64 and resolved the Cloudflare conflict for Naib-Marid; fully rebuilt Nazim Farms with real product photography across six commodity lines.</p></div>
+                <div><h4>Key achievement</h4><p>Shipped both sites live with zero broken contact paths and zero placeholder imagery remaining.</p></div>
+              </div>
+            </details>
+          </div>
+          <div class="project-preview"><div class="grid-bg"></div><span>Travel &amp; agro-export — two live client sites</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Capability map</div>
+        <h2>What I reach for, and how often.</h2>
+        <p>Distance from center is depth of experience — the map redraws itself gently as it enters view.</p>
+      </div>
+      <div class="skills-layout">
+        <canvas id="skill-canvas" width="520" height="520" class="reveal"></canvas>
+        <div class="skill-groups reveal">
+          <div class="skill-group"><h3>Frontend</h3><div class="skill-chips"><span class="chip">HTML / CSS / JavaScript</span><span class="chip">React</span><span class="chip">shadcn/ui</span></div></div>
+          <div class="skill-group"><h3>Programming Languages</h3><div class="skill-chips"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">C</span><span class="chip">C++</span><span class="chip">Visual Basic</span></div></div>
+          <div class="skill-group"><h3>Systems &amp; Data</h3><div class="skill-chips"><span class="chip">Information Systems &amp; DB Management</span><span class="chip">System Analysis &amp; Documentation</span><span class="chip">Structured Problem-Solving</span></div></div>
+          <div class="skill-group"><h3>Practice &amp; Delivery</h3><div class="skill-chips"><span class="chip">Git / GitHub</span><span class="chip">Netlify</span><span class="chip">Team Collaboration</span><span class="chip">Adaptability</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="wrap">
+      <div class="section-head reveal"><div class="eyebrow">Journey</div><h2>How this happened, roughly in order.</h2></div>
+      <div class="timeline">
+        <div class="tl-item reveal"><div class="tl-dot"></div><div class="tl-year">2017</div><h3>NITDA Kids Code Camp</h3><p>First real exposure to programming and ICT fundamentals — a two-week camp at NITDA's IT Training Centre in Garki, Abuja.</p></div>
+        <div class="tl-item reveal"><div class="tl-dot"></div><div class="tl-year">2019</div><h3>Ideal Robotics Code Camp × FlexiSAF, and WASSCE</h3><p>Trained in introductory programming, robotics, web design, and mobile app development, while completing WASSCE at Parliament International School, Abuja.</p></div>
+        <div class="tl-item reveal"><div class="tl-dot"></div><div class="tl-year">2020 – 2025</div><h3>B.Tech, Information Management Technology</h3><p>Studied at Modibbo Adama University, Yola — building a foundation in system design, programming, and digital solutions development.</p></div>
+        <div class="tl-item reveal"><div class="tl-dot"></div><div class="tl-year">2024 – 2025</div><h3>ICT Intern &amp; Technical Assistant, Elikita</h3><p>Supported real digital operations and system documentation, gaining hands-on experience in production ICT coordination.</p></div>
+        <div class="tl-item reveal"><div class="tl-dot"></div><div class="tl-year">2025 – present</div><h3>MauMed, and building beyond the classroom</h3><p>Shipped MauMed as a final academic project, then took on self-directed and freelance work — WasteOps and two live client sites.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="wrap">
+      <div class="section-head reveal"><div class="eyebrow">Achievements</div><h2>Milestones worth keeping.</h2></div>
+      <div class="badge-grid">
+        <div class="badge reveal"><div class="badge-icon">01</div><h3>B.Tech, Information Management Technology</h3><p>Graduated from Modibbo Adama University, Yola, in 2025.</p></div>
+        <div class="badge reveal"><div class="badge-icon">02</div><h3>MauMed shipped</h3><p>Designed and built a full mobile-based health management prototype as a final academic project.</p></div>
+        <div class="badge reveal"><div class="badge-icon">03</div><h3>Elikita internship completed</h3><p>A year supporting real ICT operations and documentation as Technical Assistant.</p></div>
+        <div class="badge reveal"><div class="badge-icon">04</div><h3>FlexiSAF × Ideal Robotics certified</h3><p>Completed the KidCoders Summer Program — programming, robotics, web &amp; mobile development.</p></div>
+        <div class="badge reveal"><div class="badge-icon">05</div><h3>NITDA Code Camp certified</h3><p>Two-week ICT and programming fundamentals camp at NITDA's headquarters, Abuja.</p></div>
+        <div class="badge reveal"><div class="badge-icon">06</div><h3>Two live client platforms</h3><p>Shipped and maintained production sites for two real Nigerian businesses, end to end.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="current">
+    <div class="wrap two-col">
+      <div class="reveal">
+        <div class="eyebrow">Currently building</div>
+        <div class="current-card"><h3><span class="pulse"></span>Open to opportunities</h3><p>Actively looking for a software development or systems role — junior developer, ICT operations, or systems analysis.</p></div>
+        <div class="current-card" style="margin-top:16px;"><h3><span class="pulse"></span>Client site upkeep</h3><p>Rolling out custom email and a Tawk.to live chat widget across the Naib-Marid and Nazim Farms sites.</p></div>
+      </div>
+      <div class="reveal">
+        <div class="eyebrow">A little more human</div>
+        <ul class="personality-list">
+          <li><span class="k">Philosophy</span><span class="v">Technology should make everyday services more accessible, efficient, and comfortable for the people who rely on them.</span></li>
+          <li><span class="k">Enjoys building</span><span class="v">Systems that make a process someone struggles with quietly easier</span></li>
+          <li><span class="k">Reading about</span><span class="v">Innovation and digital transformation</span></li>
+          <li><span class="k">Random fact</span><span class="v">Sat through my first code camp at NITDA before I was even a teenager</span></li>
+          <li><span class="k">Outside of code</span><span class="v">Volunteering in youth and community initiatives, and brainstorming where tech meets social impact</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-hero reveal">
+        <div class="eyebrow">Get in touch</div>
+        <h2>Have a role or project worth talking about?</h2>
+        <p style="color:var(--text-dim); margin-top:16px; font-size:17px;">Open to software development, ICT, and systems roles — reach out any time.</p>
+      </div>
+      <div class="contact-links reveal">
+        <a class="contact-link" href="mailto:abubakarsaleh1010@gmail.com"><span class="cl-label">Email</span><span class="cl-value">abubakarsaleh1010@gmail.com</span></a>
+        <a class="contact-link" href="https://wa.me/2348092576404" target="_blank" rel="noopener"><span class="cl-label">WhatsApp</span><span class="cl-value">0809 257 6404</span></a>
+        <a class="contact-link" href="Saleh_Abubakar_CV.pdf" target="_blank" rel="noopener"><span class="cl-label">Résumé</span><span class="cl-value">Download CV ↓</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div class="closing">"Technology should make life easier for the people who use it."</div>
+    <div class="mono">© 2026 Saleh Abubakar — designed &amp; built by hand</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ---------- Theme toggle ----------
+const root = document.documentElement;
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+function setTheme(t){
+  root.setAttribute('data-theme', t);
+  localStorage.setItem('kv-theme', t);
+  themeIcon.innerHTML = t === 'light'
+    ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+    : '<path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.4 5.4 0 0 1-7.54-7.54c-.44-.06-.9-.1-1.36-.1z"/>';
+  updateThreeColors();
+  drawRadar(radarStarted ? 1 : 0);
+}
+// theme is initialized at the end of this script, once every variable it touches exists
+themeToggle.addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light'));
+
+// ---------- Mobile menu ----------
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+// ---------- Scroll spy ----------
+const navA = document.querySelectorAll('#navLinks a');
+const sections = [...navA].map(a => document.querySelector(a.getAttribute('href')));
+function onScrollSpy(){
+  let idx = sections.findIndex(s => s && s.getBoundingClientRect().top > 120);
+  idx = idx === -1 ? sections.length - 1 : Math.max(0, idx - 1);
+  navA.forEach((a,i) => a.classList.toggle('active', i === idx));
+}
+document.addEventListener('scroll', onScrollSpy, { passive:true });
+onScrollSpy();
+
+// ---------- Reveal on scroll ----------
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+}, { threshold:0.15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// ---------- 3D tilt on hover ----------
+function attachTilt(el, strength){
+  if(window.matchMedia('(pointer:coarse)').matches) return;
+  el.addEventListener('mousemove', (e) => {
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = `perspective(800px) rotateY(${px*strength}deg) rotateX(${-py*strength}deg) translateY(-2px)`;
+  });
+  el.addEventListener('mouseleave', () => { el.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg) translateY(0)'; });
+}
+document.querySelectorAll('.project').forEach(el => attachTilt(el, 3));
+document.querySelectorAll('.badge').forEach(el => attachTilt(el, 8));
+
+// ---------- Cursor glow ----------
+const glow = document.getElementById('cursorGlow');
+window.addEventListener('pointermove', (e) => {
+  if(window.matchMedia('(pointer:coarse)').matches) return;
+  glow.style.opacity = '0.6';
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+window.addEventListener('pointerleave', () => glow.style.opacity = '0');
+
+// ---------- Skill radar canvas ----------
+const skillCanvas = document.getElementById('skill-canvas');
+const sctx = skillCanvas.getContext('2d');
+const skillData = [
+  { label:'Frontend', value:0.75 }, { label:'Programming fundamentals', value:0.85 }, { label:'Systems design', value:0.8 },
+  { label:'Data & databases', value:0.7 }, { label:'Backend', value:0.55 }, { label:'Collaboration', value:0.78 },
+];
+let radarProgress = 0, radarStarted = false;
+function cssVar(name){ return getComputedStyle(root).getPropertyValue(name).trim(); }
+function drawRadar(progress){
+  const W = skillCanvas.width, H = skillCanvas.height, cx = W/2, cy = H/2, maxR = Math.min(W,H)/2 - 60;
+  sctx.clearRect(0,0,W,H);
+  const line = cssVar('--border-strong'), accent = cssVar('--accent'), dimmer = cssVar('--text-dimmer');
+  const n = skillData.length;
+  sctx.strokeStyle = line; sctx.lineWidth = 1;
+  for(let ring=1; ring<=4; ring++){
+    sctx.beginPath();
+    for(let i=0;i<=n;i++){ const ang=(Math.PI*2/n)*i-Math.PI/2, r=maxR*(ring/4), x=cx+Math.cos(ang)*r, y=cy+Math.sin(ang)*r; i===0?sctx.moveTo(x,y):sctx.lineTo(x,y); }
+    sctx.stroke();
+  }
+  sctx.fillStyle = dimmer; sctx.font = '12px JetBrains Mono, monospace';
+  for(let i=0;i<n;i++){
+    const ang=(Math.PI*2/n)*i-Math.PI/2, x=cx+Math.cos(ang)*maxR, y=cy+Math.sin(ang)*maxR;
+    sctx.beginPath(); sctx.moveTo(cx,cy); sctx.lineTo(x,y); sctx.strokeStyle = line; sctx.stroke();
+    const lx = cx+Math.cos(ang)*(maxR+38), ly = cy+Math.sin(ang)*(maxR+38);
+    sctx.textAlign = Math.abs(Math.cos(ang))<0.2 ? 'center' : (Math.cos(ang)>0?'left':'right');
+    sctx.fillText(skillData[i].label, lx, ly);
+  }
+  sctx.beginPath();
+  for(let i=0;i<=n;i++){ const idx=i%n, ang=(Math.PI*2/n)*idx-Math.PI/2, r=maxR*skillData[idx].value*progress, x=cx+Math.cos(ang)*r, y=cy+Math.sin(ang)*r; i===0?sctx.moveTo(x,y):sctx.lineTo(x,y); }
+  sctx.closePath();
+  sctx.fillStyle = accent; sctx.globalAlpha = 0.22; sctx.fill(); sctx.globalAlpha = 1;
+  sctx.strokeStyle = accent; sctx.lineWidth = 1.8; sctx.stroke();
+  for(let i=0;i<n;i++){ const ang=(Math.PI*2/n)*i-Math.PI/2, r=maxR*skillData[i].value*progress, x=cx+Math.cos(ang)*r, y=cy+Math.sin(ang)*r; sctx.beginPath(); sctx.fillStyle=accent; sctx.arc(x,y,3.5,0,Math.PI*2); sctx.fill(); }
+}
+drawRadar(0);
+function animateRadar(){ radarProgress = Math.min(1, radarProgress + 0.025); drawRadar(radarProgress); if(radarProgress < 1) requestAnimationFrame(animateRadar); }
+new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting && !radarStarted){ radarStarted = true; animateRadar(); } }); }, { threshold:0.3 }).observe(skillCanvas);
+
+// ---------- WebGL 3D hero ----------
+let heroRenderer, heroScene, heroCamera, wireObj, pointsObj, starField;
+const heroCanvasEl = document.getElementById('hero-canvas');
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let mouseNX = 0, mouseNY = 0;
+
+function hexToThreeColor(hex){ return new THREE.Color(hex); }
+
+function initHero(){
+  try{
+    if(typeof THREE === 'undefined') return;
+    const heroSection = document.getElementById('hero');
+    if(!heroSection) return;
+    const w = heroSection.clientWidth, h = heroSection.clientHeight;
+    if(!w || !h) { requestAnimationFrame(initHero); return; }
+
+    heroScene = new THREE.Scene();
+    heroCamera = new THREE.PerspectiveCamera(45, w/h, 0.1, 100);
+    heroCamera.position.set(0, 0, 7);
+
+    heroRenderer = new THREE.WebGLRenderer({ canvas: heroCanvasEl, alpha:true, antialias:true });
+    heroRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    heroRenderer.setSize(w, h);
+
+    const geo = new THREE.IcosahedronGeometry(2.1, 1);
+    const edges = new THREE.EdgesGeometry(geo);
+    const lineMat = new THREE.LineBasicMaterial({ color: hexToThreeColor(cssVar('--accent') || '#8B7CFF'), transparent:true, opacity:0.5 });
+    wireObj = new THREE.LineSegments(edges, lineMat);
+    wireObj.position.set(2.9, 0.2, 0);
+    heroScene.add(wireObj);
+
+    const ptsMat = new THREE.PointsMaterial({ color: hexToThreeColor(cssVar('--accent-2') || '#FFB65C'), size:0.06, transparent:true, opacity:0.9, blending: THREE.AdditiveBlending, depthWrite:false });
+    pointsObj = new THREE.Points(geo, ptsMat);
+    pointsObj.position.copy(wireObj.position);
+    heroScene.add(pointsObj);
+
+    const starCount = 260;
+    const starPos = new Float32Array(starCount*3);
+    for(let i=0;i<starCount;i++){
+      starPos[i*3] = (Math.random()-0.5)*14;
+      starPos[i*3+1] = (Math.random()-0.5)*8;
+      starPos[i*3+2] = (Math.random()-0.5)*6 - 2;
+    }
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    const starMat = new THREE.PointsMaterial({ color: hexToThreeColor(cssVar('--accent') || '#8B7CFF'), size:0.02, transparent:true, opacity:0.5, blending: THREE.AdditiveBlending, depthWrite:false });
+    starField = new THREE.Points(starGeo, starMat);
+    heroScene.add(starField);
+
+    heroSection.addEventListener('pointermove', (e) => {
+      const r = heroSection.getBoundingClientRect();
+      mouseNX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      mouseNY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    });
+
+    window.addEventListener('resize', () => {
+      try{
+        const nw = heroSection.clientWidth, nh = heroSection.clientHeight;
+        if(!nw || !nh) return;
+        heroCamera.aspect = nw/nh; heroCamera.updateProjectionMatrix();
+        heroRenderer.setSize(nw, nh);
+      }catch(err){ /* ignore resize errors, hero already degraded gracefully */ }
+    });
+
+    animateHero();
+  }catch(err){
+    // WebGL unavailable or blocked — fail silently, page still works without the 3D hero
+    heroRenderer = null;
+  }
+}
+
+function updateThreeColors(){
+  try{
+    if(!wireObj) return;
+    wireObj.material.color = hexToThreeColor(cssVar('--accent') || '#8B7CFF');
+    pointsObj.material.color = hexToThreeColor(cssVar('--accent-2') || '#FFB65C');
+    starField.material.color = hexToThreeColor(cssVar('--accent') || '#8B7CFF');
+  }catch(err){ /* ignore */ }
+}
+
+function animateHero(){
+  try{
+    if(wireObj){
+      wireObj.rotation.y += 0.0022;
+      wireObj.rotation.x += 0.0009;
+      pointsObj.rotation.copy(wireObj.rotation);
+      heroCamera.position.x += (mouseNX*0.6 - heroCamera.position.x) * 0.03;
+      heroCamera.position.y += (-mouseNY*0.4 - heroCamera.position.y) * 0.03;
+      heroCamera.lookAt(wireObj.position);
+      starField.rotation.y += 0.0002;
+    }
+    if(heroRenderer) heroRenderer.render(heroScene, heroCamera);
+    if(!prefersReduced && heroRenderer) requestAnimationFrame(animateHero);
+  }catch(err){
+    heroRenderer = null; // stop the loop cleanly on any runtime error
+  }
+}
+
+if(document.readyState === 'complete') initHero();
+else window.addEventListener('load', initHero);
+
+// safe to run now — every variable/function referenced inside setTheme exists at this point
+setTheme(localStorage.getItem('kv-theme') || 'dark');
+</script>
+</body>
+</html>
