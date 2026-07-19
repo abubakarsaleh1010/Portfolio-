@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saleh Abubakar — Software Developer & Systems Graduate</title>
-<meta name="description" content="Saleh Abubakar — Information Management Technology graduate & software developer. I build systems that make everyday processes simpler and more accessible.">
+<title>Saleh Abubakar — Frontend Developer</title>
+<meta name="description" content="Saleh Abubakar — Frontend Developer & Information Management Technology graduate. I build interfaces that make everyday processes simpler and more accessible.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,8 +16,8 @@
   --border: rgba(231,227,218,0.08);
   --border-strong: rgba(231,227,218,0.18);
   --text:#E7E3DA;
-  --text-dim: rgba(231,227,218,0.60);
-  --text-dimmer: rgba(231,227,218,0.36);
+  --text-dim: rgba(231,227,218,0.80);
+  --text-dimmer: rgba(231,227,218,0.58);
   --accent:#8B7CFF;
   --accent-rgb:139,124,255;
   --accent-2:#FFB65C;
@@ -265,21 +265,7 @@ footer{ border-top:1px solid var(--border); padding:48px 0; }
 footer .closing{ font-family:'Space Grotesk', sans-serif; font-weight:500; font-style:italic; font-size:17px; color:var(--text-dim); }
 footer .mono{ font-size:12.5px; color:var(--text-dimmer); }
 
-.ambient-bg{ position:fixed; inset:0; z-index:-2; overflow:hidden; pointer-events:none; }
-.ambient-bg span{ position:absolute; border-radius:50%; filter:blur(90px); will-change:transform; }
-.ambient-bg span.a1{ width:520px; height:520px; background:var(--accent); opacity:0.14; top:-12%; left:-8%; animation:driftA 34s ease-in-out infinite; }
-.ambient-bg span.a2{ width:600px; height:600px; background:var(--accent-2); opacity:0.10; bottom:-16%; right:-10%; animation:driftB 40s ease-in-out infinite; }
-.ambient-bg span.a3{ width:420px; height:420px; background:var(--accent); opacity:0.08; top:42%; left:58%; animation:driftC 46s ease-in-out infinite; }
-[data-theme="light"] .ambient-bg span{ opacity:0.06; }
-@keyframes driftA{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(60px,80px); } }
-@keyframes driftB{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(-70px,-50px); } }
-@keyframes driftC{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(-40px,60px); } }
-.grain{
-  position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:0.05; mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-}
-[data-theme="light"] .grain{ opacity:0.03; mix-blend-mode:multiply; }
-@media (prefers-reduced-motion: reduce){ .ambient-bg span{ animation:none; } }
+
 
 .cursor-glow{
   position:fixed; width:280px; height:280px; border-radius:50%; pointer-events:none; z-index:1;
@@ -290,8 +276,6 @@ footer .mono{ font-size:12.5px; color:var(--text-dimmer); }
 </head>
 <body>
 
-<div class="ambient-bg"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
-<div class="grain"></div>
 <div class="cursor-glow" id="cursorGlow"></div>
 
 <header>
@@ -333,15 +317,15 @@ footer .mono{ font-size:12.5px; color:var(--text-dimmer); }
     <canvas id="hero-canvas"></canvas>
     <div class="hero-glow"></div>
     <div class="wrap hero-inner">
-      <div class="eyebrow">Information Management Technology graduate · Software developer</div>
-      <h1>I build <span>systems</span> that make everyday processes simpler and more accessible.</h1>
-      <p class="lede">Information Management Technology graduate from Modibbo Adama University, turning structured thinking into practical software — from patient record systems to real ICT operations — built for the people who actually rely on them.</p>
+      <div class="eyebrow">Frontend Developer · Information Management Technology Graduate</div>
+      <h1>I build <span>interfaces</span> that make everyday processes simpler and more accessible.</h1>
+      <p class="lede">Frontend developer and Information Management Technology graduate turning ideas into intuitive digital experiences — React, Next.js, and TypeScript, built for the people who actually rely on them.</p>
       <div class="hero-cta">
         <a href="#projects" class="btn btn-primary">See the work →</a>
         <a href="#contact" class="btn btn-ghost">Get in touch</a>
       </div>
       <div class="hero-readout">
-        <div><span class="rlabel">Projects built</span><span class="rvalue">04</span></div>
+        <div><span class="rlabel">Projects built</span><span class="rvalue">03</span></div>
         <div><span class="rlabel">Graduate</span><span class="rvalue">2025</span></div>
         <div><span class="rlabel">Based in</span><span class="rvalue">Abuja, NG</span></div>
       </div>
@@ -357,15 +341,15 @@ footer .mono{ font-size:12.5px; color:var(--text-dimmer); }
       </div>
       <div class="about-grid">
         <div class="about-story reveal">
-          <p>I'm an Information Management Technology graduate from Modibbo Adama University, Yola, driven by a simple goal: use technology to make everyday services more accessible, processes more efficient, and systems more comfortable for the people who depend on them.</p>
-          <p>That started early — I was still in primary school when I sat through my first code camps at NITDA and FlexiSAF, learning the fundamentals of programming and robotics. It carried through my degree, and into a year at <strong>Elikita as an ICT Intern and Technical Assistant</strong>, where I supported real digital operations instead of only classroom exercises.</p>
+          <p>I'm a frontend developer and Information Management Technology graduate from Modibbo Adama University, Yola, passionate about turning ideas into intuitive digital experiences — with React, Next.js, JavaScript, and TypeScript as my everyday tools, and modern AI-assisted workflows helping me move faster without cutting corners.</p>
+          <p>That started early — I was in secondary school when I sat through my first code camps at NITDA and FlexiSAF, learning the fundamentals of programming and robotics. It carried through my degree, and into a remote internship at <strong>Dechi HTF</strong> (Aug 2024 – May 2025), where I got a first look at the company's internal app, <strong>Elikita</strong>, and how ICT operations run outside a classroom.</p>
           <p>My flagship project, <strong>MauMed</strong>, follows a patient through a clinic's actual workflow — reception, records, scheduling — instead of forcing them through a filing system. I bring structured thinking, accountability, and a collaborative mindset to every project I take on.</p>
         </div>
         <div class="fact-rail reveal">
           <div class="fact"><span class="k">Based</span><span class="v">Abuja, Nigeria</span></div>
           <div class="fact"><span class="k">Education</span><span class="v">B.Tech, Information Management Technology — 2025</span></div>
-          <div class="fact"><span class="k">Focus</span><span class="v">Software development & information systems</span></div>
-          <div class="fact"><span class="k">Currently</span><span class="v">Open to software development & systems roles</span></div>
+          <div class="fact"><span class="k">Focus</span><span class="v">Frontend development & information systems</span></div>
+          <div class="fact"><span class="k">Currently</span><span class="v">Open to frontend & software development roles</span></div>
           <div class="fact"><span class="k">Working style</span><span class="v">Structured, accountable, collaborative</span></div>
         </div>
       </div>
@@ -383,19 +367,20 @@ footer .mono{ font-size:12.5px; color:var(--text-dimmer); }
       <article class="project flagship reveal">
         <div class="project-chrome"><div class="chrome-dots"><span></span><span></span><span></span></div><span class="status-pill">Flagship</span></div>
         <div class="project-top">
-          <div><div class="project-tag">Academic Project — Healthcare Systems</div><h3 class="project-title">MauMed</h3></div>
+          <div><div class="project-tag">Academic Prototype — Healthcare Systems</div><h3 class="project-title">MauMed</h3></div>
+          <div class="project-links"><a href="https://maumedd.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a></div>
         </div>
         <div class="project-body">
           <div>
-            <p class="project-desc">A mobile-based health management prototype that follows a patient through a clinic's actual workflow — reception, records, scheduling — instead of a paper filing system. Built as my final academic project at Modibbo Adama University.</p>
-            <div class="tech-row"><span class="tech-pill">Python</span><span class="tech-pill">React</span><span class="tech-pill">shadcn/ui</span><span class="tech-pill">System Analysis</span></div>
+            <p class="project-desc">A web-based healthcare management prototype developed as my final-year project at Modibbo Adama University. MauMed demonstrates how digital technology can improve healthcare service delivery by providing a centralized platform for managing patient information and appointment scheduling, applying software engineering and system analysis principles to address common administrative challenges in healthcare.</p>
+            <div class="tech-row"><span class="tech-pill">React</span><span class="tech-pill">TypeScript</span><span class="tech-pill">Tailwind CSS</span><span class="tech-pill">shadcn/ui</span><span class="tech-pill">Supabase</span></div>
             <details class="expand">
               <summary>Challenge, solution, and what shipped</summary>
               <div class="expand-grid">
-                <div><h4>Challenge</h4><p>Clinics relying on paper records and manual scheduling lose track of patients and duplicate work between departments.</p></div>
-                <div><h4>Solution</h4><p>A mobile-based prototype integrating appointment scheduling and digital record management, designed around how patients actually move through a clinic.</p></div>
-                <div><h4>Key achievement</h4><p>Applied formal system analysis principles to keep the design usable and efficient, fully documented to academic standards.</p></div>
-                <div><h4>Stack detail</h4><p>Python service layer with a React front end styled using shadcn/ui components.</p></div>
+                <div><h4>Challenge</h4><p>Many healthcare facilities still rely on manual or fragmented processes for managing patient information and appointments, making record management time-consuming and reducing administrative efficiency.</p></div>
+                <div><h4>Solution</h4><p>Designed and developed a web-based prototype focused on core functions — patient registration, appointment scheduling, and organized health record management — as a proof of concept for improving healthcare service delivery.</p></div>
+                <div><h4>Key achievement</h4><p>Applied system analysis and software engineering methodologies from requirements gathering through implementation, with documentation covering design, implementation, testing, and evaluation. Designed with scalability in mind for future expansion beyond the prototype stage.</p></div>
+                <div><h4>Stack detail</h4><p>Frontend built with React, TypeScript, Tailwind CSS, and shadcn/ui, with Supabase providing backend services such as authentication and data storage.</p></div>
               </div>
             </details>
           </div>
@@ -404,47 +389,16 @@ footer .mono{ font-size:12.5px; color:var(--text-dimmer); }
       </article>
 
       <article class="project reveal">
-        <div class="project-chrome"><div class="chrome-dots"><span></span><span></span><span></span></div><span class="status-pill live">Aug 2024 – May 2025</span></div>
+        <div class="project-chrome"><div class="chrome-dots"><span></span><span></span><span></span></div><span class="status-pill live">Aug 2024 – May 2025 · Remote</span></div>
         <div class="project-top">
-          <div><div class="project-tag">Professional Experience — ICT Operations</div><h3 class="project-title">Elikita</h3></div>
+          <div><div class="project-tag">Internship — Dechi HTF</div><h3 class="project-title">Elikita</h3></div>
         </div>
         <div class="project-body">
           <div>
-            <p class="project-desc">A year-long role as ICT Intern and Technical Assistant, supporting real digital operations rather than classroom exercises — my first real exposure to system coordination under production conditions.</p>
-            <div class="tech-row"><span class="tech-pill">ICT Systems Management</span><span class="tech-pill">Data Workflows</span><span class="tech-pill">Technical Documentation</span></div>
-            <details class="expand">
-              <summary>What the role involved</summary>
-              <div class="expand-grid">
-                <div><h4>Responsibilities</h4><p>Supported digital operations and ICT system management, and assisted in organizing data workflows and system documentation.</p></div>
-                <div><h4>Contribution</h4><p>Contributed to internal technical processes and collaborative ICT initiatives alongside the wider team.</p></div>
-                <div><h4>Key takeaway</h4><p>Gained hands-on experience in real-world system coordination and execution — a different discipline from academic project work.</p></div>
-              </div>
-            </details>
+            <p class="project-desc">A remote internship at Dechi HTF, getting a first look at Elikita, one of the company's internal apps, and light exposure to ICT operations and system documentation outside a classroom setting.</p>
+            <div class="tech-row"><span class="tech-pill">ICT Systems</span><span class="tech-pill">Documentation</span></div>
           </div>
-          <div class="project-preview"><div class="grid-bg"></div><span>Elikita — ICT operations &amp; documentation</span></div>
-        </div>
-      </article>
-
-      <article class="project reveal">
-        <div class="project-chrome"><div class="chrome-dots"><span></span><span></span><span></span></div><span class="status-pill live">Self-directed</span></div>
-        <div class="project-top">
-          <div><div class="project-tag">Operations Platform</div><h3 class="project-title">WasteOps</h3></div>
-        </div>
-        <div class="project-body">
-          <div>
-            <p class="project-desc">A digitized backbone for a ~300-person waste management company: staff management, fleet tracking, attendance, client management, complaints, and finance, replacing a tangle of spreadsheets and phone calls.</p>
-            <div class="tech-row"><span class="tech-pill">JavaScript</span><span class="tech-pill">Centralized mock data store</span><span class="tech-pill">Supabase-ready architecture</span><span class="tech-pill">Netlify</span></div>
-            <details class="expand">
-              <summary>Challenge, solution, and what shipped</summary>
-              <div class="expand-grid">
-                <div><h4>Challenge</h4><p>Static mockups looked convincing but couldn't demonstrate how attendance, fleet, and complaints modules would actually behave together.</p></div>
-                <div><h4>Solution</h4><p>Built a centralized JavaScript data store powering reactive, role-based modules — designed from day one to migrate cleanly to Supabase.</p></div>
-                <div><h4>Key achievement</h4><p>Delivered a genuinely interactive prototype covering five operational areas instead of a static deck.</p></div>
-                <div><h4>My role</h4><p>Junior PM pushing for real interactivity over polish-only mockups, working closely with the engineering direction.</p></div>
-              </div>
-            </details>
-          </div>
-          <div class="project-preview"><div class="grid-bg"></div><span>WasteOps — fleet · attendance · finance</span></div>
+          <div class="project-preview"><div class="grid-bg"></div><span>Elikita — internal ICT operations</span></div>
         </div>
       </article>
 
@@ -452,19 +406,15 @@ footer .mono{ font-size:12.5px; color:var(--text-dimmer); }
         <div class="project-chrome"><div class="chrome-dots"><span></span><span></span><span></span></div><span class="status-pill live">Live</span></div>
         <div class="project-top">
           <div><div class="project-tag">Client Web Development</div><h3 class="project-title">Naib-Marid Travels &amp; Nazim Farms</h3></div>
+          <div class="project-links">
+            <a href="https://naibmaridtravelsandtours.com/" target="_blank" rel="noopener">Naib-Marid ↗</a>
+            <a href="https://nazimfarmsagroexports.com/" target="_blank" rel="noopener">Nazim Farms ↗</a>
+          </div>
         </div>
         <div class="project-body">
           <div>
-            <p class="project-desc">End-to-end sites for two Abuja-based businesses: Naib-Marid Travels &amp; Tours (Hajj, Umrah, and international travel) and Nazim Farms &amp; Agro Allied (agricultural commodity export). Coordinated client requirements, built the sites, and deployed both live.</p>
-            <div class="tech-row"><span class="tech-pill">HTML/CSS/JS</span><span class="tech-pill">GitHub → Netlify</span><span class="tech-pill">Base64 media embedding</span></div>
-            <details class="expand">
-              <summary>Challenge, solution, and what shipped</summary>
-              <div class="expand-grid">
-                <div><h4>Challenge</h4><p>Naib-Marid needed a trustworthy presence for pilgrims booking online despite Cloudflare email obfuscation breaking contact details; Nazim Farms had broken stock imagery and a fragile, patched-together build.</p></div>
-                <div><h4>Solution</h4><p>Embedded executive photos directly as base64 and resolved the Cloudflare conflict for Naib-Marid; fully rebuilt Nazim Farms with real product photography across six commodity lines.</p></div>
-                <div><h4>Key achievement</h4><p>Shipped both sites live with zero broken contact paths and zero placeholder imagery remaining.</p></div>
-              </div>
-            </details>
+            <p class="project-desc">End-to-end sites for two Abuja-based businesses: Naib-Marid Travels &amp; Tours (Hajj, Umrah, and international travel) and Nazim Farms &amp; Agro Allied (agricultural commodity export). Coordinated client requirements, built both sites, and deployed them live — including fixing a Cloudflare email issue on Naib-Marid and replacing broken stock imagery with real product photos on Nazim Farms.</p>
+            <div class="tech-row"><span class="tech-pill">HTML/CSS/JS</span><span class="tech-pill">GitHub → Netlify</span></div>
           </div>
           <div class="project-preview"><div class="grid-bg"></div><span>Travel &amp; agro-export — two live client sites</span></div>
         </div>
@@ -483,10 +433,10 @@ footer .mono{ font-size:12.5px; color:var(--text-dimmer); }
       <div class="skills-layout">
         <canvas id="skill-canvas" width="520" height="520" class="reveal"></canvas>
         <div class="skill-groups reveal">
-          <div class="skill-group"><h3>Frontend</h3><div class="skill-chips"><span class="chip">HTML / CSS / JavaScript</span><span class="chip">React</span><span class="chip">shadcn/ui</span></div></div>
+          <div class="skill-group"><h3>Frontend</h3><div class="skill-chips"><span class="chip">HTML5</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">React.js</span><span class="chip">Next.js</span><span class="chip">Responsive Web Design</span></div></div>
+          <div class="skill-group"><h3>Integration &amp; Tooling</h3><div class="skill-chips"><span class="chip">REST API Integration</span><span class="chip">Git / GitHub</span><span class="chip">Netlify</span><span class="chip">AI-assisted development</span></div></div>
           <div class="skill-group"><h3>Programming Languages</h3><div class="skill-chips"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">C</span><span class="chip">C++</span><span class="chip">Visual Basic</span></div></div>
-          <div class="skill-group"><h3>Systems &amp; Data</h3><div class="skill-chips"><span class="chip">Information Systems &amp; DB Management</span><span class="chip">System Analysis &amp; Documentation</span><span class="chip">Structured Problem-Solving</span></div></div>
-          <div class="skill-group"><h3>Practice &amp; Delivery</h3><div class="skill-chips"><span class="chip">Git / GitHub</span><span class="chip">Netlify</span><span class="chip">Team Collaboration</span><span class="chip">Adaptability</span></div></div>
+          <div class="skill-group"><h3>Systems &amp; Practice</h3><div class="skill-chips"><span class="chip">Information Systems &amp; DB Management</span><span class="chip">System Analysis &amp; Documentation</span><span class="chip">Team Collaboration</span><span class="chip">Adaptability</span></div></div>
         </div>
       </div>
     </div>
@@ -499,8 +449,8 @@ footer .mono{ font-size:12.5px; color:var(--text-dimmer); }
         <div class="tl-item reveal"><div class="tl-dot"></div><div class="tl-year">2017</div><h3>NITDA Kids Code Camp</h3><p>First real exposure to programming and ICT fundamentals — a two-week camp at NITDA's IT Training Centre in Garki, Abuja.</p></div>
         <div class="tl-item reveal"><div class="tl-dot"></div><div class="tl-year">2019</div><h3>Ideal Robotics Code Camp × FlexiSAF, and WASSCE</h3><p>Trained in introductory programming, robotics, web design, and mobile app development, while completing WASSCE at Parliament International School, Abuja.</p></div>
         <div class="tl-item reveal"><div class="tl-dot"></div><div class="tl-year">2020 – 2025</div><h3>B.Tech, Information Management Technology</h3><p>Studied at Modibbo Adama University, Yola — building a foundation in system design, programming, and digital solutions development.</p></div>
-        <div class="tl-item reveal"><div class="tl-dot"></div><div class="tl-year">2024 – 2025</div><h3>ICT Intern &amp; Technical Assistant, Elikita</h3><p>Supported real digital operations and system documentation, gaining hands-on experience in production ICT coordination.</p></div>
-        <div class="tl-item reveal"><div class="tl-dot"></div><div class="tl-year">2025 – present</div><h3>MauMed, and building beyond the classroom</h3><p>Shipped MauMed as a final academic project, then took on self-directed and freelance work — WasteOps and two live client sites.</p></div>
+        <div class="tl-item reveal"><div class="tl-dot"></div><div class="tl-year">2024 – 2025</div><h3>Remote internship, Dechi HTF</h3><p>Light-touch exposure to Elikita, the company's internal app, and how ICT operations run outside a classroom.</p></div>
+        <div class="tl-item reveal"><div class="tl-dot"></div><div class="tl-year">2025 – present</div><h3>MauMed, and building beyond the classroom</h3><p>Shipped MauMed as a final academic project, then took on self-directed and freelance web development for two live client sites.</p></div>
       </div>
     </div>
   </section>
@@ -510,8 +460,8 @@ footer .mono{ font-size:12.5px; color:var(--text-dimmer); }
       <div class="section-head reveal"><div class="eyebrow">Achievements</div><h2>Milestones worth keeping.</h2></div>
       <div class="badge-grid">
         <div class="badge reveal"><div class="badge-icon">01</div><h3>B.Tech, Information Management Technology</h3><p>Graduated from Modibbo Adama University, Yola, in 2025.</p></div>
-        <div class="badge reveal"><div class="badge-icon">02</div><h3>MauMed shipped</h3><p>Designed and built a full mobile-based health management prototype as a final academic project.</p></div>
-        <div class="badge reveal"><div class="badge-icon">03</div><h3>Elikita internship completed</h3><p>A year supporting real ICT operations and documentation as Technical Assistant.</p></div>
+        <div class="badge reveal"><div class="badge-icon">02</div><h3>MauMed shipped</h3><p>Designed and built a working healthcare management prototype as a final academic project.</p></div>
+        <div class="badge reveal"><div class="badge-icon">03</div><h3>Dechi HTF internship</h3><p>Remote exposure to Elikita and real ICT operations, Aug 2024 – May 2025.</p></div>
         <div class="badge reveal"><div class="badge-icon">04</div><h3>FlexiSAF × Ideal Robotics certified</h3><p>Completed the KidCoders Summer Program — programming, robotics, web &amp; mobile development.</p></div>
         <div class="badge reveal"><div class="badge-icon">05</div><h3>NITDA Code Camp certified</h3><p>Two-week ICT and programming fundamentals camp at NITDA's headquarters, Abuja.</p></div>
         <div class="badge reveal"><div class="badge-icon">06</div><h3>Two live client platforms</h3><p>Shipped and maintained production sites for two real Nigerian businesses, end to end.</p></div>
@@ -548,7 +498,7 @@ footer .mono{ font-size:12.5px; color:var(--text-dimmer); }
       </div>
       <div class="contact-links reveal">
         <a class="contact-link" href="mailto:abubakarsaleh1010@gmail.com"><span class="cl-label">Email</span><span class="cl-value">abubakarsaleh1010@gmail.com</span></a>
-        <a class="contact-link" href="https://wa.me/2348092576404" target="_blank" rel="noopener"><span class="cl-label">WhatsApp</span><span class="cl-value">0809 257 6404</span></a>
+        <a class="contact-link" href="https://wa.me/2348092575404" target="_blank" rel="noopener"><span class="cl-label">WhatsApp</span><span class="cl-value">0809 257 5404</span></a>
         <a class="contact-link" href="Saleh_Abubakar_CV.pdf" target="_blank" rel="noopener"><span class="cl-label">Résumé</span><span class="cl-value">Download CV ↓</span></a>
       </div>
     </div>
@@ -632,8 +582,8 @@ window.addEventListener('pointerleave', () => glow.style.opacity = '0');
 const skillCanvas = document.getElementById('skill-canvas');
 const sctx = skillCanvas.getContext('2d');
 const skillData = [
-  { label:'Frontend', value:0.75 }, { label:'Programming fundamentals', value:0.85 }, { label:'Systems design', value:0.8 },
-  { label:'Data & databases', value:0.7 }, { label:'Backend', value:0.55 }, { label:'Collaboration', value:0.78 },
+  { label:'React / Next.js', value:0.85 }, { label:'JavaScript / TypeScript', value:0.8 }, { label:'Responsive UI', value:0.82 },
+  { label:'REST API integration', value:0.72 }, { label:'Systems & databases', value:0.65 }, { label:'Collaboration', value:0.78 },
 ];
 let radarProgress = 0, radarStarted = false;
 function cssVar(name){ return getComputedStyle(root).getPropertyValue(name).trim(); }
